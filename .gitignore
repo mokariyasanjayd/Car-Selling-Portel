@@ -1,0 +1,29 @@
+### Python ###
+__pycache__/
+*.py[cod]
+*$py.class
+
+### Virtual Environment ###
+venv/
+.venv/
+env/
+ENV/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+
+### Jupyter ###
+.ipynb_checkpoints/
+
+### Logs ###
+*.log
+
+### Temporary files ###
+*.tmp
+
+### Database ###
+# Uncomment if you don't want to upload your local database
+# *.db

@@ -1,0 +1,27 @@
+===== CAR SALES REPORT =====
+Generated On: 2026-02-18 10:16:45.471236
+
+Car Name: Honda City
+Total Sales: 3
+--------------------------
+Car Name: Hyundai Creta
+Total Sales: 2
+--------------------------
+Car Name: Kia Seltos
+Total Sales: 2
+--------------------------
+Car Name: Mahindra Scorpio
+Total Sales: 1
+--------------------------
+Car Name: Mahindra Thar
+Total Sales: 2
+--------------------------
+Car Name: Maruti Swift
+Total Sales: 2
+--------------------------
+Car Name: Tata Nexon
+Total Sales: 2
+--------------------------
+Car Name: Toyota Fortuner
+Total Sales: 3
+--------------------------

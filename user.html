@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Car Selling Website</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            scroll-behavior: smooth;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #000428, #004e92);
+        }
+
+        .hero {
+            height: 100vh;
+            background: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70') no-repeat center center/cover;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            font-weight: bold;
+        }
+
+        .car-card img {
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .car-card {
+            transition: 0.3s;
+        }
+
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.3);
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .btn-custom {
+            background: linear-gradient(90deg, #004e92, #000428);
+            color: white;
+        }
+
+        .btn-custom:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#navbarNav" data-bs-offset="100" tabindex="0">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="#">
+            <img src="delarship.avif" width="40" height="40" class="me-2">
+            <strong>CarShowroom</strong>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#view">View All Cars</a></li>
+                <li class="nav-item"><a class="nav-link" href="#book">Book Car</a></li>
+                <li class="nav-item"><a class="nav-link" href="#history">Booking History</a></li>
+                <li class="nav-item"><a class="nav-link" href="#review">Review Car</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ================= HERO SECTION ================= -->
+<section id="home" class="hero">
+    <div>
+        <h1>Find Your Dream Car</h1>
+        <p class="lead">Luxury • Comfort • Performance</p>
+        <a href="#view" class="btn btn-lg btn-light mt-3">Explore Cars</a>
+    </div>
+</section>
+
+<!-- ================= VIEW ALL CARS ================= -->
+<section id="view">
+    <div class="container">
+        <h2 class="text-center mb-4">Our Premium Cars</h2>
+
+        <!-- Search Bar -->
+        <div class="row mb-4">
+            <div class="col-md-6 mx-auto">
+                <input type="text" id="searchInput"
+                    class="form-control"
+                    placeholder="Search car by name..."
+                    onkeyup="searchCars()">
+            </div>
+        </div>
+
+        <div class="row g-4" id="carContainer">
+
+            <!-- Car 1 -->
+            <div class="col-md-4 car-item">
+                <div class="card car-card">
+                    <img src="fortuner.jpeg" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Toyota Fortuner</h5>
+                        <p>Model: 2024</p>
+                        <p>Type: SUV</p>
+                        <h6 class="text-primary">₹ 35,00,000</h6>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car 2 -->
+            <div class="col-md-4 car-item">
+                <div class="card car-card">
+                    <img src="bmw-m4.avif" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">BMW X5</h5>
+                        <p>Model: 2023</p>
+                        <p>Type: Luxury SUV</p>
+                        <h6 class="text-primary">₹ 95,00,000</h6>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car 3 -->
+            <div class="col-md-4 car-item">
+                <div class="card car-card">
+                    <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Audi A6</h5>
+                        <p>Model: 2024</p>
+                        <p>Type: Sedan</p>
+                        <h6 class="text-primary">₹ 65,00,000</h6>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= BOOK CAR ================= -->
+<section id="book" class="bg-light">
+    <div class="container">
+        <h2 class="text-center mb-4">Book Your Car</h2>
+
+        <form id="bookingForm" class="w-50 mx-auto bg-white p-4 shadow rounded">
+            <div class="mb-3">
+                <label class="form-label">Name</label>
+                <input type="text" id="name" class="form-control">
+                <small class="text-danger" id="nameError"></small>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="text" id="email" class="form-control">
+                <small class="text-danger" id="emailError"></small>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Select Car</label>
+                <select id="car" class="form-select">
+                    <option value="">Choose Car</option>
+                    <option>Toyota</option>
+                    <option>BMW</option>
+                    <option>Audi</option>
+                </select>
+                <small class="text-danger" id="carError"></small>
+            </div>
+
+            <button type="submit" class="btn btn-custom w-100">Book Now</button>
+        </form>
+    </div>
+</section>
+
+<!-- ================= BOOKING HISTORY ================= -->
+<section id="history">
+    <div class="container text-center">
+        <h2>Booking History</h2>
+        <p>No bookings yet.</p>
+    </div>
+</section>
+
+<!-- ================= REVIEW ================= -->
+<section id="review" class="bg-light">
+    <div class="container text-center">
+        <h2>Review Car</h2>
+        <textarea class="form-control w-50 mx-auto" rows="4" placeholder="Write your review..."></textarea>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-dark text-white text-center p-3">
+    © 2026 CarShowroom | Designed by Sanjay
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- FORM VALIDATION -->
+<script>
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    let valid = true;
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let car = document.getElementById("car").value;
+
+    document.getElementById("nameError").innerText="";
+    document.getElementById("emailError").innerText="";
+    document.getElementById("carError").innerText="";
+
+    if(name===""){
+        document.getElementById("nameError").innerText="Name is required";
+        valid=false;
+    }
+
+    let pattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if(!email.match(pattern)){
+        document.getElementById("emailError").innerText="Enter valid email";
+        valid=false;
+    }
+
+    if(car===""){
+        document.getElementById("carError").innerText="Select a car";
+        valid=false;
+    }
+
+    if(valid){
+        alert("Car booked successfully!");
+        document.getElementById("bookingForm").reset();
+    }
+});
+
+function searchCars() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let cars = document.getElementsByClassName("car-item");
+
+    for (let i = 0; i < cars.length; i++) {
+        let title = cars[i].getElementsByClassName("card-title")[0].innerText.toLowerCase();
+
+        if (title.includes(input)) {
+            cars[i].style.display = "";
+        } else {
+            cars[i].style.display = "none";
+        }
+    }
+}
+</script>
+</body>
+</html>
